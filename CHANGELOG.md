@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.2 — 2026-12-04
+- Security: `/api/scan` request body capped at 4 KB (413 above), rate-limit key is the IPv6 /64 (IPv4-mapped
+  addresses map to IPv4) so one host cannot dodge the limit by rotating addresses, and each client may run
+  only one scan at a time (429 `busy`). Tests in `tests/test_limits.py`.
+
 ## 0.5.1 — 2026-10-24
 - Docs: note CVE-2026-115560 (PHP session.upload_progress RCE, disclosed 2026-10-23). It affects even
   fully patched PHP and is config/runtime-dependent, so it is NOT version-detectable and the scanner
