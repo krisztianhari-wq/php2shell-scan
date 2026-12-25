@@ -1,6 +1,6 @@
 # php2shell-scan – sadrobot. Nem root, csak olvasható kód, csak a /data írható (használati napló).
 # Kizárólag kimenő GET kéréseket indít (fejléc-lekérés); nincs emelt jogosultság.
-FROM python:3.12.14-slim-trixie
+FROM python:3.12.16-slim-trixie
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 TZ=Europe/Budapest \
     PHP2SHELL_LOG=/data/usage.log.jsonl PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 RUN useradd --system --uid 10018 --home /app --shell /usr/sbin/nologin php2shell \

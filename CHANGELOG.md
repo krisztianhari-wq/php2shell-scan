@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.3 — 2026-12-25
+- Security: FastAPI 0.142.2 / Starlette 1.7.0 / uvicorn 0.54.0 (CVE-2025-62727 Range-header DoS and later Starlette fixes), base image
+  python 3.12.16.
+
 ## 0.5.2 — 2026-12-04
 - Security: `/api/scan` request body capped at 4 KB (413 above), rate-limit key is the IPv6 /64 (IPv4-mapped
   addresses map to IPv4) so one host cannot dodge the limit by rotating addresses, and each client may run
